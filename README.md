@@ -20,7 +20,7 @@ figlet 2.2.5 was released in 2012 and has not changed since, so new builds are o
 
 | figlet    | Built on    |
 | --------- | ----------- |
-| **2.2.5** | Alpine 3.24 |
+| **2.2.5** | Alpine 3.25 |
 
 Every image is built for `linux/amd64`, `linux/arm64` and `linux/arm/v7`.
 
@@ -30,7 +30,7 @@ Images are published to `quay.io/bfren-bin/figlet`:
 
 | Tag              | Example        |
 | ---------------- | -------------- |
-| `FIGLET-VERSION` | `2.2.5-261125` |
+| `FIGLET-VERSION` | `2.2.5-261205` |
 
 `VERSION` is the build date (`yymmdd`) in [VERSION](VERSION) - pin it to get exactly the same executable every time.
 Builds from any branch other than `main` add `-dev` to every tag. Each release is also a GitHub release, `v<VERSION>`,
@@ -39,7 +39,7 @@ on the commit that built it.
 ## Adding a release
 
 1. Update the `ALPINE` default in [Dockerfile](Dockerfile) and [test.sh](test.sh) for a new Alpine minor version
-   (a rebuild picks up new revisions of 3.24 on its own), or for a new figlet release add its source to [src](src)
+   (a rebuild picks up new revisions of 3.25 on its own), or for a new figlet release add its source to [src](src)
    (see [Source](#source)) and update the `FIGLET` default in [Dockerfile](Dockerfile) and [test.sh](test.sh), the
    `figlet` matrix in the [build workflow](.github/workflows/build.yml), and the matrix above.
 2. Set [VERSION](VERSION) to today's date (`yymmdd`, or `yymmdd.2`, `.3` and so on for another release that day),
@@ -59,10 +59,10 @@ You can find live examples in my [Alpine](https://github.com/bfren/docker-alpine
 
 ```Dockerfile
 # load figlet
-FROM quay.io/bfren-bin/figlet:2.2.5-261125 AS figlet
+FROM quay.io/bfren-bin/figlet:2.2.5-261205 AS figlet
 
 # use any Linux distribution
-FROM alpine:3.24
+FROM alpine:3.25
 
 # copy figlet, its default font and licence to /
 COPY --from=figlet / /
